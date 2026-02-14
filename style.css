@@ -430,6 +430,22 @@ section {
     .time-unit span {
         font-size: 2rem;
     }
+
+    .letter-content {
+        padding: 1.5rem;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .letter-content h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .letter-content p {
+        font-size: 1rem;
+    }
 }
 
 /* Floating Bubbles Animation */
