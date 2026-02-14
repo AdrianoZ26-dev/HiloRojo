@@ -255,6 +255,20 @@ function initPlantGame() {
 
         setTimeout(() => {
             overlay.classList.remove('hidden');
+
+            // Trigger Red Thread Animation
+            const threadPath = document.querySelector('.thread-path');
+            if (threadPath) {
+                // Calculate length for perfect drawing
+                const length = threadPath.getTotalLength();
+                threadPath.style.strokeDasharray = length;
+                threadPath.style.strokeDashoffset = length;
+
+                // Force reflow
+                threadPath.getBoundingClientRect();
+
+                threadPath.classList.add('active');
+            }
         }, 800);
     }
 
@@ -263,6 +277,14 @@ function initPlantGame() {
         gameActive = true;
         growthStage = 0;
         plantContainer.classList.remove('bloom-explosion');
+
+        const threadPath = document.querySelector('.thread-path');
+        if (threadPath) {
+            threadPath.classList.remove('active');
+            threadPath.style.strokeDasharray = '';
+            threadPath.style.strokeDashoffset = '';
+        }
+
         updatePlantState();
     }
 
